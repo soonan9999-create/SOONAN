@@ -1,0 +1,661 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /* 추가: 가로 스크롤 방지 필수 */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+body {
+    overflow-x: hidden; /* 추가: 브라우저 밖으로 나가는 요소 숨김 */
+    font-style: pretendard;
+}
+
+#wrap_wrap {
+    min-width: 1400px;
+    /*overflow: hidden;*/
+    margin-top: 0;
+    
+}
+
+#header {
+  width: 100%; /* 너비를 100%로 하고 안의 inner에서 맞춤 */
+    height: 107px;
+    background-color: #fff;
+    position: fixed; /* 화면에 절대 고정 */
+    top: 0;
+    left: 0;
+    z-index: 1001; /* GNB보다 위에 있게 */
+    border-bottom: 1px solid #f2f2f2; /* 로고와 메뉴 구분선 (선택) */
+}
+
+#header .inner {
+    width: 1400px;
+    margin: 0 auto;
+    height: 107px;
+    position: relative;
+}
+
+.top_menu {
+    position: absolute;
+    right: 0;
+    top: 15px; /* 수치를 줄일수록 위로 올라갑니다 (기존 50%에서 변경) */
+    display: flex;
+}
+
+.top_menu li a {
+    padding-left: 20px;
+    font-size: 17px;
+}
+/* .top_link {
+    display: flex;
+}
+.top_link li a {
+    display: block;
+    padding-left: 10px ;
+    color: #000;
+    font-weight: 500;
+} */
+
+
+.logo {
+    position: absolute;
+    top: 50%;
+    margin-top: -20px;
+    left: 50%;
+    margin-left: -135px;
+}
+
+/* GNB: 위아래 간격 동일하게 */
+#gnb_wrap {
+    width: 100%;
+    height: 55px; /* GNB 높이 고정 */
+    position: fixed;
+    top: 107px;
+    background-color: #fff;
+    z-index: 1000;
+    border-bottom: 1px solid #f2f2f2; /* 하단 구분선 */
+}
+
+#gnb_wrap .inner {
+    width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* 세로 중앙 정렬 핵심 */
+}
+
+.gnb {
+    display: flex;
+}
+
+.gnb>li>a {
+    display: block;
+    font-size: 20px;
+    font-weight: 400;
+    padding: 0 50px;
+    color: #858484;
+    line-height: 55px;
+    transition: color 0.3s ease;
+}
+
+/* 호버 시 글자가 푸른빛으로 선명하게 강조됨 */
+.gnb>li>a:hover {
+    color: #3E5C8A;
+   /* 글자 바깥으로 0.5px 두께의 파란색 테두리를 그림 */
+    -webkit-text-stroke: 0.8px #3E5C8A;
+}
+
+/* 마우스를 올렸을 때 선이 길어짐 */
+.gnb>li>a:hover::after {
+    width: 50%; /* 글자 길이의 절반만큼만 선이 생김 (100%로 하면 꽉 참) */
+}
+
+#wrap {
+    width: 100%; /* 1920px 대신 100% 사용 */
+    max-width: 100%;
+    margin: 182px auto 0;
+    height: auto;
+    overflow: hidden;
+}
+
+.slide {
+    display: flex;
+}
+
+#section1 {
+    margin: 100px auto;
+    text-align: center;
+}
+.menu, .s2menu, .s3menu, .s5menu {
+    width: 1320px; /* 콘텐츠가 들어갈 적정 너비 */
+    margin: 0 auto; /* 중앙 정렬 */
+    padding: 50px 0; /* 좌우 패딩 제거 */
+    display: flex;
+    justify-content: space-between;
+}
+/* .menu {
+    padding: 50px 250px 10px 250px;
+    display: flex;
+    justify-content: space-between;
+} */
+
+.menu li p {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.img_box {
+    overflow: hidden;
+    height: 397.6px;
+}
+
+.img_box img {
+    transition: all 0.3s;
+}
+
+.menu li:hover .img_box img {
+    transform: scale(1.1);
+    transition: all 0.6s;
+}
+
+#section2 {
+    margin: 100px auto;
+    text-align: center;
+}
+/* 
+.s2menu {
+    padding: 50px 250px 10px 250px;
+    display: flex;
+    justify-content: space-between;
+} */
+
+
+.s2menu li p {
+    padding: 10px;
+    font-size: 16px;
+}
+
+.s2img_box {
+    overflow: hidden;
+    height: 344px;
+}
+
+.s2img_box img {
+    transition: all 0.3s;
+}
+
+.s2menu li:hover .s2img_box img {
+    transform: scale(1.1);
+    transition: all 0.6s;
+}
+#section5 {
+    margin: 100px auto;
+    text-align: center;
+}
+/* .s5menu {
+    padding: 50px 250px 10px 250px;
+    display: flex;
+    justify-content: space-between;
+} */
+
+#section3 {
+    margin: 100px auto;
+    text-align: center;
+}
+
+/* .s3menu {
+    padding: 50px 250px 10px 250px;
+    display: flex;
+    justify-content: space-between;
+} */
+
+.s3menu li {
+    width: 317px;
+    /* 각 리뷰 아이템 너비 */
+    text-align: left;
+}
+
+.s3img_box {
+    overflow: hidden;
+    height: 317px;
+    /* 정사가각형에 가까운 비율 */
+    margin-bottom: 15px;
+}
+
+.s3img_box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s;
+}
+
+.s3menu li:hover .s3img_box img {
+    transform: scale(1.1);
+    transition: all 0.6s;
+}
+
+.review_info {
+    margin-bottom: 8px;
+}
+
+.star {
+    font-size: 13px;
+    letter-spacing: -1px;
+}
+
+.user_id {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    margin-left: 5px;
+}
+
+.review_content {
+    font-size: 12px;
+    line-height: 1.8;
+    /* 줄 간격을 넓혀 가독성 확보 */
+    color: #555;
+    word-break: keep-all;
+}
+
+##section4 {
+    margin: 100px auto;
+    text-align: center;
+}
+
+#section4 .s4_title {
+    margin-bottom: 50px;
+    /* 타이틀 하단 간격 */
+    text-align: center;
+}
+
+.instar_slide_wrap {
+    width: 100%; /* 고정 너비 제거 */
+    overflow: hidden;
+}
+
+.instar_slide {
+    display: flex;
+    /* 제이쿼리로 제어하므로 margin, width는 선언하지 않아도 되나, 
+       복제본까지 포함하여 넉넉하게 잡는 것이 안전합니다. */
+    width: calc(311px * 12);
+    /* 각 아이템 너비 * 총 개수 */
+}
+
+.instar_slide li {
+    width: 311px;
+    /* 1244px / 4개 = 311px (한 화면에 4개 보임) */
+    height: 311px;
+    /* 정사각형 비율 */
+    overflow: hidden;
+    /* hover 시 확대 이미지 영역 숨김 */
+}
+
+.instar_slide li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 이미지 비율 유지하며 꽉 채움 */
+    transition: all 0.3s;
+    /* 애니메이션 시간 */
+}
+
+/* section1, section2와 동일한 hover 확대 효과 */
+.instar_slide li:hover img {
+    transform: scale(1.1);
+    transition: all 1s;
+}
+
+/* Footer 전체 초기화 */
+#footer {
+    width: 100%;
+    margin-top: 150px;
+}
+
+/* 1244px 중앙 정렬 공통 이너 박스 */
+#footer .inner {
+    width: 1244px;
+    /* gnb와 동일한 너비 */
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+}
+
+/* --- 상단 파란색 바 (footer1) --- */
+#footer1_wrap {
+    background-color: #3E5C8A;
+    height: 56px;
+}
+
+#footer1_wrap .inner {
+    justify-content: center;
+    /* 링크들을 가운데로 정렬 */
+}
+
+.footer_link {
+    display: flex;
+}
+
+.footer_link li {
+    margin-right: 120px;
+    /* gap 대신 마진 사용 (기존 코딩 방식과 동일) */
+}
+
+.footer_link li:last-child {
+    margin-right: 0;
+    /* 마지막 요소 마진 제거 */
+}
+
+.footer_link li a {
+    color: #fff;
+    font-size: 16px;
+    line-height: 56px;
+    font-weight: 400;
+}
+
+
+/* --- 하단 베이지색 영역 (footer2) --- */
+#footer2_bg {
+    background-color: #F5F0EA;
+    /* 이미지의 베이지색 배경 */
+    padding: 60px 0;
+    /* 위아래 내부 여백 */
+
+
+}
+
+#footer2 {
+    justify-content: space-between;
+    /* 4개의 박스를 양 끝으로 자동 배치 */
+    align-items: flex-start;
+    width: 1400px;
+    position: relative;
+}
+
+/* 로고 섹션 */
+.footer2_logo {
+    margin-right: 20px;
+    /* 로고와 고객센터 사이 간격 */
+    margin-top: 30px;
+}
+
+.footer2_logo img {
+    width: 276px;
+}
+
+/* 푸터 텍스트 공통 스타일 */
+
+.f_box .tel {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+
+}
+
+.f_list li,
+.f_list a {
+    font-size: 13px;
+    color: #555;
+    line-height: 2;
+    list-style: none;
+}
+
+/* SNS 아이콘 정렬 */
+.sns {
+    display: flex;
+    position: absolute;
+    top: -50px;
+    right: 0;
+
+}
+
+.sns li {
+    width: 70px;
+}
+
+.sns li a {
+    display: block;
+    opacity: 0.7;
+    width: 60%;
+}
+
+.sns li a img {
+    width: 100%;
+}
+
+.sns li a:hover {
+    opacity: 1;
+}
+
+/* 주소 및 카피라이트 */
+.addr li {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.8;
+}
+
+.addr .copy {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 마지막 주소 박스 너비 고정 */
+.f_box.last {
+    width: 320px;
+}
+
+
+
+
+
+
+
+/* 부드럽게 나타날 요소들의 초기 상태 */
+.fade-up {
+   opacity: 0; /* 처음에 투명하게 */
+    transform: translateY(50px); /* 아래로 50px 이동시켜 둠 */
+    transition: all 1.2s ease-out; /* 1초 동안 부드럽게 변화 */
+   
+}
+
+/* 스크롤이 닿았을 때 추가될 클래스 */
+.fade-up.visible {
+    opacity: 1; /* 불투명하게 (보임) */
+    transform: translateY(0); /* 원래 위치로 이동 */
+  
+}
+
+#top_btn {
+    display: none; /* 처음엔 숨김 (제이쿼리로 조절) */
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    width: 70px;  /* 가로 세로 동일하게 */
+    height: 70px; /* 가로 세로 동일하게 */
+    background-color: #3E5C8A; /* SOONAN 브랜드 컬러 */
+    color: #fff;
+    border-radius: 50%; /* 50%를 주어야 완벽한 원이 됨 */
+    z-index: 9999;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+#top_btn:hover {
+    background-color: #2a436a; /* 마우스 올렸을 때 조금 더 진하게 */
+    transform: translateY(-5px); /* 살짝 위로 떠오르는 효과 */
+}
+
+#top_btn .arrow {
+    font-size: 18px;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+/* =========================================
+   Custom Cursor 스타일
+   ========================================= */
+
+/* 기본 커서 숨기기 */
+body, a, img {
+    cursor: none !important;
+}
+
+/* 커서 기본 형태 (20px 크기) */
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background-color: #3E5C8A;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* [1] GNB 글자 호버 시: 작은 파란 동그라미 */
+.cursor.txt-hover {
+    width: 40px;
+    height: 40px;
+    background-color:  rgba(62, 92, 138, 0.7);
+}
+
+/* [2] 특정 섹션 이미지 호버 시: 조금 더 큰 동그라미 */
+.cursor.img-hover {
+    width: 40px; /* 크기를 원하시는 대로 조절해 보세요 (예: 30px, 50px) */
+    height: 40px;
+    background-color: rgba(62, 92, 138, 0.7); /* 살짝 투명하게 처리 (답답함 방지) */
+    /* 만약 투명한 게 싫고 완전 꽉 찬 파란색이 좋으시면 아래 코드로 변경하세요:
+       background-color: #3E5C8A; */
+}
+
+/* [3] 탑버튼(top_btn) 호버 시 */
+.cursor.top-hover {
+    width: 80px;
+    height: 80px;
+    background-color: transparent;
+    border: 2px dashed #3E5C8A;
+    animation: rotateCursor 4s linear infinite;
+}
+
+@keyframes rotateCursor {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* =========================================
+   SOONAN 반응형 웹 (Tablet & Mobile)
+   ========================================= */
+
+/* 메인 슬라이드 퍼센트(%) 기반 유동적 구조로 덮어쓰기 */
+#wrap { width: 100%; max-width: 100%; overflow: hidden; height: auto; }
+.slide { width: 400%; display: flex; } /* 이미지 4장 기준 */
+.slide li { width: 25%; }
+.slide li img { width: 100%; height: auto; display: block; }
+#banner img, #brand img { width: 100%; height: auto; display: block; }
+
+/* --- 태블릿 버전 (화면 너비 1200px 이하) --- */
+@media screen and (max-width: 1200px) {
+    #wrap_wrap { min-width: 100%; }
+    
+    /* 이너 박스 100% 해제 및 여백 추가 */
+    #header .inner, #gnb_wrap .inner, #footer .inner, #footer2 { 
+        width: 100%; 
+        padding: 0 20px; 
+        box-sizing: border-box;
+    }
+
+    /* 상품 및 리뷰 리스트 2열(50%) 배치 */
+    .menu, .s2menu, .s3menu, .s5menu { 
+        width: 100%; 
+        padding: 50px 20px; 
+        box-sizing: border-box;
+        flex-wrap: wrap; 
+        gap: 2vw; /* 유동적 간격 */
+        justify-content: space-between;
+    }
+    
+    /* 베스트셀러, 프로덕트, 리뷰: 2칸으로 떨어지게 */
+    .menu li, .s2menu li { width: 48%; margin-bottom: 40px; }
+    .s3menu li { width: 48%; margin-bottom: 30px; }
+    
+    /* 이미지 박스 유동적 비율 적용 */
+    .img_box, .s2img_box, .s3img_box { height: auto; aspect-ratio: 1 / 1; }
+    .img_box img, .s2img_box img, .s3img_box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 인스타그램 유동적 크기 */
+    .instar_slide li { width: 25vw; height: 25vw; }
+
+    /* 푸터 구조 수정 */
+    .footer_link li { margin-right: 60px; }
+    #footer2 { flex-wrap: wrap; }
+    .f_box.last { width: 100%; margin-top: 30px; }
+    .sns { top: -20px; right: 20px; }
+}
+
+/* --- 모바일 버전 (화면 너비 768px 이하) --- */
+@media screen and (max-width: 768px) {
+    /* 모바일에서는 사용자 정의 커서 숨김 (터치 간섭 방지) */
+    .cursor { display: none !important; }
+
+    /* 상단 헤더 슬림화 */
+    #header { height: 70px; }
+    #header .inner { height: 70px; }
+    .logo { margin-top: -12px; margin-left: -90px; }
+    .logo img { width: 180px; }
+    .top_menu { display: none; } /* 회원가입 등 상단메뉴 숨김 */
+
+    /* GNB 모바일 가로 스크롤 적용 (메뉴가 좁아지면 옆으로 밀어서 볼 수 있음) */
+    #gnb_wrap { top: 70px; height: 50px; }
+    .gnb { overflow-x: auto; white-space: nowrap; justify-content: flex-start; }
+    .gnb::-webkit-scrollbar { display: none; }
+    .gnb>li>a { font-size: 15px; padding: 0 15px; line-height: 50px; }
+    
+    /* 상단 여백 재조정 */
+    #wrap { margin-top: 120px; }
+
+    /* 타이틀 크기 조정 */
+    h2 { font-size: 24px !important; }
+
+    /* 모든 상품/리뷰 리스트 1열(100%) 배치 */
+    .menu, .s2menu, .s3menu, .s5menu { padding: 30px 20px; flex-direction: column; gap: 0; }
+    .menu li, .s2menu li, .s3menu li, .s5menu li { width: 100%; margin-bottom: 40px; }
+
+    .s5img_box { height: auto; }
+    .s5img_box img { width: 100%; height: auto; }
+
+    /* 인스타그램 2열 배치 */
+    .instar_slide li { width: 50vw; height: 50vw; }
+
+    /* 푸터 모바일 텍스트 및 레이아웃 재정렬 */
+    #footer { margin-top: 80px; }
+    #footer1_wrap { height: auto; padding: 15px 0; }
+    .footer_link { flex-wrap: wrap; justify-content: center; }
+    .footer_link li { margin-right: 20px; margin-bottom: 5px; }
+    .footer_link li:last-child { margin-right: 0; }
+    .footer_link li a { line-height: 2; font-size: 14px; }
+    
+    #footer2_bg { padding: 40px 0; }
+    #footer2 { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+    .footer2_logo { margin-right: 0; margin-bottom: 10px; }
+    .sns { position: static; justify-content: center; width: 100%; margin-bottom: 20px; }
+}
